@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nose Solutions — Mobile Quote & Booking Pages for Local Businesses</title>
+  <meta name="description" content="Independent web studio building fast mobile storefronts connected to WhatsApp and Google Reviews. One-time fee, zero monthly retainers." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #F9F8F6;
+      color: #161615;
+    }
+    .font-serif-editorial {
+      font-family: 'Newsreader', serif;
+    }
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-stone-900 selection:text-stone-50"
+      x-data="{
+        currency: 'GBP',
+        activeTab: 'why',
+        demoNiche: 'detailing',
+        vehicleSize: 'SUV / 4x4',
+        detailPackage: 'Full Valet + Protection',
+        weeklyLeads: 20,
+        businessName: '',
+        businessNiche: 'Car Detailing / Valeting',
+        get price() {
+          return this.currency === 'GBP' ? '£195' : 'CHF 245';
+        },
+        get savedHours() {
+          return Math.max(4, Math.round((this.weeklyLeads * 6 * 4) / 60));
+        },
+        get extraReviews() {
+          return Math.max(5, Math.round(this.weeklyLeads * 4 * 0.25));
+        },
+        sendWhatsApp(text) {
+          window.open('https://wa.me/5588997263753?text=' + encodeURIComponent(text), '_blank');
+        },
+        submitInquiry() {
+          const name = this.businessName.trim() || 'my business';
+          this.sendWhatsApp(`Hi Jardeson! I visited Nose Solutions and would like to see a free mobile preview for ${name} (${this.businessNiche}) [${this.currency}].`);
+        }
+      }">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-stone-200/90 bg-[#F9F8F6]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-xs font-bold tracking-wider text-stone-50">
+          NS
+        </span>
+        <span class="text-base font-bold tracking-tight text-stone-900">Nose Solutions</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-stone-600 md:flex">
+        <a href="#why-hire" class="transition hover:text-stone-950">Why Hire Us</a>
+        <a href="#demos" class="transition hover:text-stone-950">Live Examples</a>
+        <a href="#story" class="transition hover:text-stone-950">Our Story</a>
+        <a href="#pricing" class="transition hover:text-stone-950">Pricing</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="inline-flex rounded-lg border border-stone-300 bg-stone-100 p-0.5 text-xs font-semibold">
+          <button type="button" @click="currency = 'GBP'"
+                  :class="currency === 'GBP' ? 'bg-stone-900 text-white' : 'text-stone-600 hover:text-stone-900'"
+                  class="rounded-md px-2.5 py-1 transition">
+            UK £
+          </button>
+          <button type="button" @click="currency = 'CHF'"
+                  :class="currency === 'CHF' ? 'bg-stone-900 text-white' : 'text-stone-600 hover:text-stone-900'"
+                  class="rounded-md px-2.5 py-1 transition">
+            CH CHF
+          </button>
+        </div>
+
+        <a href="#request"
+           class="rounded-lg bg-stone-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-stone-700 sm:text-sm">
+          Free Mockup
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="border-b border-stone-200 py-16 sm:py-24">
+    <div class="mx-auto grid max-w-5xl items-center gap-12 px-5 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">
+          Independent Web Studio • UK & Switzerland
+        </p>
+
+        <h1 class="mt-4 font-serif-editorial text-4xl font-medium tracking-tight text-stone-950 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+          Stop losing Google visitors to messy social links and slow replies.
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
+          We build fast, mobile-first quote and booking pages tailored to your business — sending ready-to-close enquiries straight to your WhatsApp while helping you collect more 5-star Google reviews.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href="#request"
+             class="inline-flex items-center justify-center rounded-xl bg-stone-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-stone-800">
+            Request a Free Preview For Your Business
+          </a>
+          <a href="#why-hire"
+             class="inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white px-6 py-3.5 text-sm font-semibold text-stone-800 transition hover:border-stone-400">
+            See Why Owners Switch
+          </a>
+        </div>
+
+        <div class="mt-10 grid grid-cols-3 gap-6 border-t border-stone-200 pt-6 sm:max-w-md">
+          <div>
+            <p class="text-xl font-bold text-stone-950" x-text="price">£195</p>
+            <p class="text-xs text-stone-500">Flat one-time fee</p>
+          </div>
+          <div>
+            <p class="text-xl font-bold text-stone-950">£0 / mo</p>
+            <p class="text-xs text-stone-500">No agency retainers</p>
+          </div>
+          <div>
+            <p class="text-xl font-bold text-stone-950">48 hrs</p>
+            <p class="text-xs text-stone-500">Typical turnaround</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Phone Card -->
+      <div class="lg:col-span-5">
+        <div class="mx-auto max-w-[340px] rounded-[2rem] border border-stone-300 bg-white p-5 shadow-[0_20px_50px_rgba(20,20,19,0.07)]">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3.5">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Interactive Customer View</span>
+              <h2 class="text-base font-bold text-stone-950">Apex Mobile Detailing</h2>
+            </div>
+            <span class="rounded-md bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-800">★ 4.9 Google</span>
+          </div>
+
+          <div class="mt-4 space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700">1. Vehicle Size</label>
+              <div class="mt-1.5 grid grid-cols-2 gap-1.5 text-xs">
+                <template x-for="size in ['Hatchback', 'Saloon / Coupe', 'SUV / 4x4', 'Commercial Van']">
+                  <button type="button"
+                          @click="vehicleSize = size"
+                          :class="vehicleSize === size ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-stone-300'"
+                          class="rounded-lg border px-2.5 py-2 text-left font-medium transition"
+                          x-text="size"></button>
+                </template>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700">2. Service Package</label>
+              <select x-model="detailPackage"
+                      class="mt-1.5 w-full rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-medium text-stone-900 focus:border-stone-900 focus:outline-none">
+                <option>Maintenance Wash (£45)</option>
+                <option>Full Valet + Protection (£95)</option>
+                <option>Single-Stage Polish (£240)</option>
+                <option>3-Year Ceramic Coating (£450)</option>
+              </select>
+            </div>
+
+            <div class="rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs text-stone-600">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-400">Pre-filled WhatsApp message:</p>
+              <p class="mt-1 text-stone-800">
+                "Hi! I'd like to book a <strong x-text="vehicleSize"></strong> for <strong x-text="detailPackage"></strong>."
+              </p>
+            </div>
+
+            <button type="button"
+                    @click="sendWhatsApp(`Hi Jardeson! I tried the live phone preview on Nose Solutions (${vehicleSize} - ${detailPackage}) and want something like this.`)"
+                    class="w-full rounded-xl bg-emerald-700 py-3 text-xs font-semibold text-white transition hover:bg-emerald-800">
+              Test Sending to WhatsApp →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Tab / Section: Why Hire Us -->
+  <section id="why-hire" class="border-b border-stone-200 bg-white py-20">
+    <div class="mx-auto max-w-5xl px-5">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Why Hire Nose Solutions</p>
+          <h2 class="mt-2 font-serif-editorial text-3xl font-medium text-stone-950 sm:text-4xl">
+            Built around how local service owners actually work.
+          </h2>
+        </div>
+
+        <!-- Interactive Perspective Switcher -->
+        <div class="inline-flex rounded-xl border border-stone-200 bg-stone-100 p-1 text-xs font-semibold">
+          <button type="button" @click="activeTab = 'why'"
+                  :class="activeTab === 'why' ? 'bg-white text-stone-950 shadow-sm' : 'text-stone-600 hover:text-stone-900'"
+                  class="rounded-lg px-3.5 py-2 transition">
+            6 Key Advantages
+          </button>
+          <button type="button" @click="activeTab = 'compare'"
+                  :class="activeTab === 'compare' ? 'bg-white text-stone-950 shadow-sm' : 'text-stone-600 hover:text-stone-900'"
+                  class="rounded-lg px-3.5 py-2 transition">
+            Us vs. Agencies & Linktree
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 1: 6 Positive Advantages -->
+      <div x-show="activeTab === 'why'" x-transition class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl border border-stone-200 bg-[#F9F8F6] p-6">
+          <span class="text-xs font-bold text-stone-400">01</span>
+          <h3 class="mt-3 text-base font-bold text-stone-950">Higher Google Maps Visibility</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600">
+            When people search on Google, they pick the highest-rated businesses first. Every page includes a 1-tap Google Review shortcut you can send right after finishing a job.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-[#F9F8F6] p-6">
+          <span class="text-xs font-bold text-stone-400">02</span>
+          <h3 class="mt-3 text-base font-bold text-stone-950">End Repetitive WhatsApp Back-and-Forth</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600">
+            Instead of answering basic pricing questions while you're with a client or driving, customers select their service or vehicle size and send a clear summary straight to your phone.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-[#F9F8F6] p-6">
+          <span class="text-xs font-bold text-stone-400">03</span>
+          <h3 class="mt-3 text-base font-bold text-stone-950">See It Before You Pay a Penny</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600">
+            Zero upfront risk. We build a working preview with your business name, colours, and services first. If you don't love how it looks on your phone, you don't pay.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-[#F9F8F6] p-6">
+          <span class="text-xs font-bold text-stone-400">04</span>
+          <h3 class="mt-3 text-base font-bold text-stone-950">One-Time Fee, Zero Monthly Rent</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600">
+            Traditional web agencies charge £1,500+ upfront or trap you in £80/month subscriptions. You pay once (<span x-text="price">£195</span>) and own your storefront outright.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-[#F9F8F6] p-6">
+          <span class="text-xs font-bold text-stone-400">05</span>
+          <h3 class="mt-3 text-base font-bold text-stone-950">Works With Your Existing Tools</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600">
+            Already using Fresha, Booksy, or Setmore? We connect your branded showcase directly to your existing booking link so Google visitors see a proper studio homepage first.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-[#F9F8F6] p-6">
+          <span class="text-xs font-bold text-stone-400">06</span>
+          <h3 class="mt-3 text-base font-bold text-stone-950">Instant Mobile Speed</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-600">
+            Over 85% of local Google searches happen on smartphones. Our pages load in under a second with zero bloated pop-ups or broken layouts.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab 2: Comparison Table -->
+      <div x-show="activeTab === 'compare'" x-cloak x-transition class="mt-12 overflow-hidden rounded-2xl border border-stone-200">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="border-b border-stone-200 bg-stone-50 text-xs font-semibold uppercase tracking-wider text-stone-500">
+              <tr>
+                <th class="px-6 py-4">Feature</th>
+                <th class="px-6 py-4 text-stone-950">Nose Solutions</th>
+                <th class="px-6 py-4">Instagram / Linktree Only</th>
+                <th class="px-6 py-4">Traditional Web Agency</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 bg-white text-stone-700">
+              <tr>
+                <td class="px-6 py-4 font-medium text-stone-950">Total Cost</td>
+                <td class="px-6 py-4 font-bold text-emerald-700" x-text="price + ' one-time'">£195 one-time</td>
+                <td class="px-6 py-4">Free (looks informal on Google)</td>
+                <td class="px-6 py-4">£1,200 – £3,000 + monthly fees</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 font-medium text-stone-950">Pre-filled WhatsApp Quotes</td>
+                <td class="px-6 py-4 font-semibold text-stone-900">Included</td>
+                <td class="px-6 py-4 text-stone-400">Not available</td>
+                <td class="px-6 py-4">Often slow contact forms</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 font-medium text-stone-950">1-Tap Google Review Booster</td>
+                <td class="px-6 py-4 font-semibold text-stone-900">Built-in</td>
+                <td class="px-6 py-4 text-stone-400">Manual link hunting</td>
+                <td class="px-6 py-4 text-stone-400">Rarely included</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 font-medium text-stone-950">Preview Before Paying</td>
+                <td class="px-6 py-4 font-semibold text-stone-900">Yes — free live preview</td>
+                <td class="px-6 py-4">—</td>
+                <td class="px-6 py-4 text-stone-400">50% deposit upfront</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Time & Review Calculator Strip -->
+      <div class="mt-12 rounded-2xl border border-stone-200 bg-[#F9F8F6] p-6 sm:p-8">
+        <div class="grid gap-8 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6">
+            <h3 class="text-lg font-bold text-stone-950">Estimate your monthly time & review gain</h3>
+            <p class="mt-1 text-sm text-stone-600">Move the slider to match how many enquiries you get each week:</p>
+            <div class="mt-4 flex items-center gap-4">
+              <input type="range" min="5" max="70" step="5" x-model="weeklyLeads"
+                     class="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-stone-300 accent-stone-900" />
+              <span class="w-28 shrink-0 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-center text-xs font-bold text-stone-950"
+                    x-text="weeklyLeads + ' / week'">20 / week</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 lg:col-span-6">
+            <div class="rounded-xl border border-stone-200 bg-white p-4">
+              <p class="text-xs text-stone-500">Hours saved per month</p>
+              <p class="mt-1 text-2xl font-bold text-stone-950" x-text="savedHours + ' hrs'">8 hrs</p>
+            </div>
+            <div class="rounded-xl border border-stone-200 bg-white p-4">
+              <p class="text-xs text-stone-500">Extra Google reviews / mo</p>
+              <p class="mt-1 text-2xl font-bold text-emerald-700" x-text="'+' + extraReviews + ' reviews'">+20 reviews</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Industry Examples -->
+  <section id="demos" class="border-b border-stone-200 py-20">
+    <div class="mx-auto max-w-5xl px-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Live Examples</p>
+      <h2 class="mt-2 font-serif-editorial text-3xl font-medium text-stone-950 sm:text-4xl">
+        Designed for your specific trade.
+      </h2>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        <button type="button" @click="demoNiche = 'detailing'"
+                :class="demoNiche === 'detailing' ? 'bg-stone-900 text-white' : 'border border-stone-300 bg-white text-stone-700 hover:border-stone-400'"
+                class="rounded-lg px-4 py-2 text-xs font-semibold transition sm:text-sm">
+          Car Detailing & Valeting
+        </button>
+        <button type="button" @click="demoNiche = 'beauty'"
+                :class="demoNiche === 'beauty' ? 'bg-stone-900 text-white' : 'border border-stone-300 bg-white text-stone-700 hover:border-stone-400'"
+                class="rounded-lg px-4 py-2 text-xs font-semibold transition sm:text-sm">
+          Aesthetics, Brows & Lashes
+        </button>
+        <button type="button" @click="demoNiche = 'clinics'"
+                :class="demoNiche === 'clinics' ? 'bg-stone-900 text-white' : 'border border-stone-300 bg-white text-stone-700 hover:border-stone-400'"
+                class="rounded-lg px-4 py-2 text-xs font-semibold transition sm:text-sm">
+          Dental, Physio & Local Trades
+        </button>
+      </div>
+
+      <div class="mt-8 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+        <div x-show="demoNiche === 'detailing'" x-transition class="grid gap-8 md:grid-cols-2 items-center">
+          <div>
+            <h3 class="text-xl font-bold text-stone-950">Mobile Valeting & Detailing Pages</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">
+              Customers choose Hatchback, Saloon, SUV, or Van, pick their wash or ceramic package, and send the ready-to-confirm booking straight to your WhatsApp.
+            </p>
+            <p class="mt-4 text-xs font-medium text-stone-500">Includes: Vehicle size matrix • Add-on upsells • Post-job Google Review button</p>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-[#F9F8F6] p-5">
+            <p class="text-xs font-semibold text-stone-400">SAMPLE LAYOUT</p>
+            <p class="mt-1 text-base font-bold text-stone-900">West Midlands Mobile Valeting</p>
+            <p class="text-xs text-stone-500">★★★★★ 5.0 Rated on Google Maps</p>
+            <div class="mt-4 space-y-2 text-xs">
+              <div class="flex justify-between rounded-lg bg-white p-3 border border-stone-200">
+                <span class="font-medium text-stone-800">Full Interior & Exterior Valet</span>
+                <span class="font-bold text-stone-950">From £85</span>
+              </div>
+              <div class="flex justify-between rounded-lg bg-white p-3 border border-stone-200">
+                <span class="font-medium text-stone-800">Stage 1 Gloss Enhancement</span>
+                <span class="font-bold text-stone-950">From £240</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div x-show="demoNiche === 'beauty'" x-cloak x-transition class="grid gap-8 md:grid-cols-2 items-center">
+          <div>
+            <h3 class="text-xl font-bold text-stone-950">Brow, Lash & Skin Studio Showcases</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">
+              A calm, editorial storefront in your studio's exact palette that displays treatments, patch-test rules, and opening hours — linking to WhatsApp or your booking app.
+            </p>
+            <p class="mt-4 text-xs font-medium text-stone-500">Includes: Treatment menu • Patch-test FAQ • Direct Fresha/Booksy or WhatsApp button</p>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-[#FAF7F2] p-5">
+            <p class="text-xs font-semibold text-stone-400">SAMPLE LAYOUT</p>
+            <p class="mt-1 text-base font-bold text-stone-900">Atelier Brow & Lash Studio</p>
+            <p class="text-xs text-stone-500">★★★★★ 4.9 (320+ Google Reviews)</p>
+            <div class="mt-4 space-y-2 text-xs">
+              <div class="flex justify-between rounded-lg bg-white p-3 border border-stone-200">
+                <span class="font-medium text-stone-800">Brow Lamination & Sculpt</span>
+                <span class="font-bold text-stone-950">£38</span>
+              </div>
+              <div class="flex justify-between rounded-lg bg-white p-3 border border-stone-200">
+                <span class="font-medium text-stone-800">Korean Lash Lift & Tint</span>
+                <span class="font-bold text-stone-950">£48</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div x-show="demoNiche === 'clinics'" x-cloak x-transition class="grid gap-8 md:grid-cols-2 items-center">
+          <div>
+            <h3 class="text-xl font-bold text-stone-950">Clinics, Physio & Local Home Services</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">
+              Clear service breakdowns, postcode coverage checks, and instant consultation requests designed to turn local Google searches into booked appointments.
+            </p>
+            <p class="mt-4 text-xs font-medium text-stone-500">Includes: Consultation request builder • Credentials & reviews highlight • Map integration</p>
+          </div>
+          <div class="rounded-xl border border-stone-200 bg-[#F9F8F6] p-5">
+            <p class="text-xs font-semibold text-stone-400">SAMPLE LAYOUT</p>
+            <p class="mt-1 text-base font-bold text-stone-900">ClearView Physio & Sports Rehab</p>
+            <p class="text-xs text-stone-500">★★★★★ 5.0 Rated Local Clinic</p>
+            <div class="mt-4 space-y-2 text-xs">
+              <div class="flex justify-between rounded-lg bg-white p-3 border border-stone-200">
+                <span class="font-medium text-stone-800">Initial Assessment & Treatment (45m)</span>
+                <span class="font-bold text-stone-950">£65</span>
+              </div>
+              <div class="flex justify-between rounded-lg bg-white p-3 border border-stone-200">
+                <span class="font-medium text-stone-800">Deep Tissue Sports Recovery</span>
+                <span class="font-bold text-stone-950">£55</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder Story Section -->
+  <section id="story" class="border-b border-stone-200 bg-white py-20">
+    <div class="mx-auto max-w-4xl px-5">
+      <div class="grid gap-10 md:grid-cols-12 items-start">
+        <div class="md:col-span-4">
+          <div class="rounded-2xl border border-stone-200 bg-[#F9F8F6] p-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-stone-900 text-sm font-bold text-white">
+              JM
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-stone-950">Jardeson Magalhães</h3>
+            <p class="text-xs font-medium text-stone-500">Founder & Web Developer</p>
+            <div class="mt-4 space-y-1.5 border-t border-stone-200 pt-4 text-xs text-stone-600">
+              <p>B.Sc. Information Systems Student</p>
+              <p>Independent Full-Stack Builder</p>
+              <p>Direct WhatsApp Support</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">My Story</p>
+          <h2 class="mt-2 font-serif-editorial text-3xl font-medium text-stone-950">
+            Why I started building simple, honest websites for small businesses.
+          </h2>
+
+          <div class="mt-5 space-y-4 text-sm leading-relaxed text-stone-600 sm:text-base">
+            <p>
+              Hi, I'm <strong>Jardeson</strong>. While studying Information Systems at university and working hands-on with independent business owners — from local barbershops and retail shops to mobile service providers — I kept noticing the exact same problem.
+            </p>
+            <p>
+              Hardworking business owners with great reputations and 5-star reviews were losing customers online simply because they didn't have a proper mobile website. Agencies wanted thousands of pounds and long monthly contracts, while DIY website builders felt clunky and slow on phones.
+            </p>
+            <p>
+              I founded <strong>Nose Solutions</strong> with a straightforward approach: build clean, ultra-fast mobile pages tailored to each business, connect them directly to WhatsApp and Google Reviews, and let the owner see a working preview before paying a single penny. No sales fluff, no middlemen — you deal directly with the person building your page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simple Pricing -->
+  <section id="pricing" class="border-b border-stone-200 py-20">
+    <div class="mx-auto max-w-3xl px-5 text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Transparent Pricing</p>
+      <h2 class="mt-2 font-serif-editorial text-3xl font-medium text-stone-950 sm:text-4xl">
+        One clear price. Zero recurring fees.
+      </h2>
+
+      <div class="mx-auto mt-10 max-w-md rounded-2xl border border-stone-300 bg-white p-8 text-left shadow-sm">
+        <div class="flex items-baseline justify-between border-b border-stone-200 pb-6">
+          <div>
+            <h3 class="text-lg font-bold text-stone-950">Complete Mobile Page</h3>
+            <p class="text-xs text-stone-500">Delivered in 48 hours</p>
+          </div>
+          <div class="text-right">
+            <span class="text-3xl font-bold text-stone-950" x-text="price">£195</span>
+            <span class="block text-xs text-stone-500">one-time</span>
+          </div>
+        </div>
+
+        <ul class="mt-6 space-y-3 text-sm text-stone-700">
+          <li>• Custom design matched to your brand colours & logo</li>
+          <li>• Interactive service/quote builder linked to WhatsApp</li>
+          <li>• 1-tap Google Maps Review button to grow your rating</li>
+          <li>• Fast cloud hosting & Google Business profile setup</li>
+          <li>• <strong>Free live preview first</strong> — pay only if you love it</li>
+        </ul>
+
+        <a href="#request"
+           class="mt-8 block w-full rounded-xl bg-stone-900 py-3.5 text-center text-sm font-semibold text-white transition hover:bg-stone-800">
+          Request Your Free Preview
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Request Form -->
+  <section id="request" class="py-20">
+    <div class="mx-auto max-w-xl px-5">
+      <div class="rounded-2xl border border-stone-200 bg-white p-6 sm:p-10">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">No Obligation</p>
+        <h2 class="mt-2 font-serif-editorial text-2xl font-medium text-stone-950 sm:text-3xl">
+          Want to see how your business would look?
+        </h2>
+        <p class="mt-2 text-sm text-stone-600">
+          Send your business name straight to my WhatsApp and I'll put together a free mobile preview link for you to test on your phone.
+        </p>
+
+        <form @submit.prevent="submitInquiry()" class="mt-6 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700">Business Name</label>
+            <input type="text" x-model="businessName" placeholder="e.g. Bristol Mobile Detailing"
+                   class="mt-1.5 w-full rounded-xl border border-stone-300 bg-[#F9F8F6] px-4 py-3 text-sm text-stone-950 placeholder-stone-400 focus:border-stone-900 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700">Type of Business</label>
+            <select x-model="businessNiche"
+                    class="mt-1.5 w-full rounded-xl border border-stone-300 bg-[#F9F8F6] px-4 py-3 text-sm text-stone-950 focus:border-stone-900 focus:outline-none">
+              <option>Car Detailing / Valeting</option>
+              <option>Aesthetics, Brows & Lashes</option>
+              <option>Dental, Physio & Wellness Clinic</option>
+              <option>Cleaning, Landscaping & Local Trades</option>
+              <option>Other Local Service Business</option>
+            </select>
+          </div>
+
+          <button type="submit"
+                  class="w-full rounded-xl bg-stone-900 py-3.5 text-sm font-semibold text-white transition hover:bg-stone-800">
+            Message Jardeson on WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 py-10 text-xs text-stone-500">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-5 sm:flex-row">
+      <p><strong class="text-stone-900">Nose Solutions</strong> — Built by Jardeson Magalhães</p>
+      <p>Direct WhatsApp: <a href="https://wa.me/5588997263753" target="_blank" class="font-medium text-stone-900 underline">+55 88 99726-3753</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
